@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SplitMate</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="style.css" rel="stylesheet">
+</head>
+<body>
+<nav><b>SplitMate</b><a href="#dashboard">Dashboard</a><a href="#friends">Friends</a><a href="#expenses">Expenses</a><a href="#settle">Settle up</a><a href="#reports">Reports</a></nav>
+<div id="app">
+<header><label>I am <select id="me"></select></label><button id="theme">Dark / Light</button></header>
+<p id="error" role="alert"></p>
+<main id="dashboard">
+  <div class="stats">
+    <div class="card">Total expenses<strong id="total"></strong></div>
+    <div class="card">You owe<strong id="owe" class="red"></strong></div>
+    <div class="card">You are owed<strong id="owed" class="green"></strong></div>
+    <div class="card">Total friends<strong id="count"></strong></div>
+  </div>
+  <section class="card"><h2>Monthly overview</h2><div id="months"></div></section>
+  <section class="card"><h2>Recent transactions</h2><ul id="recent"></ul></section>
+</main>
+<main id="friends">
+  <section class="card"><h2>Friends</h2>
+    <form id="memberForm" class="row"><input id="name" placeholder="Friend’s name" maxlength="40" required><button>Add friend</button></form>
+    <input id="friendSearch" placeholder="Search friends"><ul id="members"></ul></section>
+</main>
+<main id="expenses">
+  <section class="card"><h2 id="formTitle">Add expense</h2>
+    <form id="expenseForm">
+      <input id="title" placeholder="Expense name" maxlength="100" required>
+      <div class="row"><input id="amount" type="number" min="0.01" step="0.01" placeholder="Amount ₹" required><input id="date" type="date" required></div>
+      <div class="row"><select id="category"><option>Food</option><option>Travel</option><option>Rent</option><option>Shopping</option><option>Bills</option><option>Other</option></select><select id="payer" required></select></div>
+      <input id="description" placeholder="Description (optional)" maxlength="250">
+      <select id="type"><option value="EQUAL">Split equally</option><option value="UNEQUAL">Split by amount (₹)</option><option value="PERCENT">Split by percentage</option></select>
+      <div id="shared"></div>
+      <div class="row"><button>Save expense</button><button type="button" id="cancel">Clear</button></div>
+    </form></section>
+  <section class="card"><h2>All expenses</h2><input id="search" placeholder="Search by name or category"><ul id="list"></ul></section>
+</main>
+<main id="reports">
+  <section class="card"><h2>Monthly budget</h2><input id="budget" type="number" min="0" placeholder="Budget ₹"><p id="budgetInfo"></p></section>
+  <section class="card"><h2>Spending by category</h2><div id="pie"></div><ul id="legend"></ul></section>
+  <section class="card"><h2>Export</h2><div class="row"><button id="csv">Excel (CSV)</button><button id="pdf">PDF</button></div></section>
+</main>
+<main id="settle">
+  <section class="card"><h2>Pending payments</h2><ul id="payments"></ul></section>
+  <section class="card"><h2>Payment history</h2><ul id="history"></ul></section>
+</main>
+</div>
+<script src="app.js"></script>
+<script src="reports.js"></script>
+</body>
+</html>
